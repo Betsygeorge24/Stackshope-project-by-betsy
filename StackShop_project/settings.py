@@ -85,12 +85,32 @@ else:
 DOMAIN = os.getenv('DOMAIN', '').strip()
 RAILWAY_PUBLIC_DOMAIN = os.getenv('RAILWAY_PUBLIC_DOMAIN', '').strip()
 RENDER_EXTERNAL_HOSTNAME = os.getenv('RENDER_EXTERNAL_HOSTNAME', '').strip()
-DEPLOYMENT_HOSTS = [host for host in (DOMAIN, RAILWAY_PUBLIC_DOMAIN, RENDER_EXTERNAL_HOSTNAME) if host]
+VERCEL_URL = os.getenv('VERCEL_URL', '').strip()
+VERCEL_PROJECT_PRODUCTION_URL = os.getenv('VERCEL_PROJECT_PRODUCTION_URL', '').strip()
+VERCEL_BRANCH_URL = os.getenv('VERCEL_BRANCH_URL', '').strip()
+VERCEL_PRODUCTION_HOST = "stackshope-project-by-betsy-88lv.vercel.app"
+DEPLOYMENT_HOSTS = [
+    host for host in (
+        DOMAIN,
+        RAILWAY_PUBLIC_DOMAIN,
+        RENDER_EXTERNAL_HOSTNAME,
+        VERCEL_PRODUCTION_HOST,
+        VERCEL_URL,
+        VERCEL_PROJECT_PRODUCTION_URL,
+        VERCEL_BRANCH_URL,
+    ) if host
+]
+CONFIGURED_ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv('ALLOWED_HOSTS', '').split(',')
+    if host.strip()
+]
 ALLOWED_HOSTS = list(dict.fromkeys([
     "stackshopbybetsy.mysmeclabs.com",
     "127.0.0.1",
     "localhost",
     *DEPLOYMENT_HOSTS,
+    *CONFIGURED_ALLOWED_HOSTS,
 ]))
 
 
@@ -104,6 +124,7 @@ if ENVIRONMENT == 'production':
     CSRF_TRUSTED_ORIGINS = list(dict.fromkeys([
         "https://stackshopbybetsy.mysmeclabs.com",
         "https://www.stackshopbybetsy.mysmeclabs.com",
+        f"https://{VERCEL_PRODUCTION_HOST}",
         *[f"https://{host}" for host in DEPLOYMENT_HOSTS],
     ]))
     ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
