@@ -68,7 +68,8 @@ else:
 
 DOMAIN = os.getenv('DOMAIN', '').strip()
 RAILWAY_PUBLIC_DOMAIN = os.getenv('RAILWAY_PUBLIC_DOMAIN', '').strip()
-DEPLOYMENT_HOSTS = [host for host in (DOMAIN, RAILWAY_PUBLIC_DOMAIN) if host]
+RENDER_EXTERNAL_HOSTNAME = os.getenv('RENDER_EXTERNAL_HOSTNAME', '').strip()
+DEPLOYMENT_HOSTS = [host for host in (DOMAIN, RAILWAY_PUBLIC_DOMAIN, RENDER_EXTERNAL_HOSTNAME) if host]
 ALLOWED_HOSTS = list(dict.fromkeys([
     "stackshopbybetsy.mysmeclabs.com",
     "127.0.0.1",
